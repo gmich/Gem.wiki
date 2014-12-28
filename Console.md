@@ -14,13 +14,13 @@
   Sets the time ruler's visibility on / off   
   *`log `   
   Sets the marker's log visibility on / off   
-  *`reset`  
+  * `reset`  
   Resets the marker's log   
-  *`frame`  
+  * `frame`  
   Shows the number of the sample frames   
-  *`--help` or `?`  
+  * `--help` or `?`  
   Displays timer ruler command help  
    
 `fps [on|off]` FPS Counter   
-  *`on|off` 
-Sets the fps counter's visibility on / off  
+  * `on|off` 
+  Sets the fps counter's visibility on / off  
