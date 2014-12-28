@@ -1,5 +1,5 @@
 > Common Commands
-`help` Show Command Helps 
+`help` Show Command Helps \n
 `echo ` Displays messages
 `cls` Clears screen
 
