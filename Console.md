@@ -10,7 +10,7 @@
 
 ### Diagnostics    
 `tr [log|on|off|reset|frame]`  Time Ruler     
-  *`tr`   
+  * `on|off`   
   Sets the time ruler's visibility on / off   
   *`log `   
   Sets the marker's log visibility on / off   
@@ -21,5 +21,6 @@
   *`--help` or `?`  
   Displays timer ruler command help  
    
-`fps` FPS Counter   
+`fps [on|off]` FPS Counter   
+  *`on|off` 
 Sets the fps counter's visibility on / off  
