@@ -12,7 +12,7 @@
 `tr [log|on|off|reset|frame]`  Time Ruler     
   * `on|off`   
   Sets the time ruler's visibility on / off   
-  *`log `   
+  * `log `   
   Sets the marker's log visibility on / off   
   * `reset`  
   Resets the marker's log   
