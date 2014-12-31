@@ -1,1 +1,1 @@
-Welcome to the GameEngine2D wiki!
+Welcome to the Gem wiki!
