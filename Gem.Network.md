@@ -3,7 +3,7 @@ Using the fluent API or annotations you can create server and client events easy
 
 ## Enums
 
-        enum IncomingMessageTypes
+        IncomingMessageTypes
 
         Hail,
     
