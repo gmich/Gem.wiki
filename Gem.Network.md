@@ -30,7 +30,7 @@ Using the fluent API or annotations you can create server - client events with e
             client.RunAsync();
 
             NetworkConfig.ForTag("Say").
-                          CreateEvent<IncomingMessageTypes.Data>(name,message).
+                          CreateEvent<IncomingMessageTypes.Data>(typeof(string),typeof(string)).
                           HandleWith("Say");
         }
 
