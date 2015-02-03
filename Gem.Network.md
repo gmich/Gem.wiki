@@ -29,7 +29,9 @@ Using the fluent API or annotations you can create server - client events with e
                                       DebugListener = Console.Write };
             client.RunAsync();
 
-            var messageHandler = NetworkConfig.ForTag("Chat")
+            var messageHandler = NetworkConfig
+                                .ForTag("Chat")
+                                .AndType(MessageTypes.Data)
                                 .CreateEvent(typeof(string),typeof(string))
                                 .HandleWith(this, "Say");
         }
