@@ -28,15 +28,18 @@ Using the fluent API or annotations you can create server - client events with e
                                       Port = 14242,
                                       DebugListener = Console.Write };
             client.RunAsync();
+
+            NetworkConfig.ForTag("Say").
+                          CreateEvent<IncomingMessageTypes.Data>(name,message).
+                          HandleWith("Say");
         }
 
         public void Say(string name, string message)
         {
            Console.WriteLine(String.Format("{0} : {1}",name,message);
 
-           NetworkConfig.ForTag("Say").
-                         Send<IncomingMessageTypes.Data>(name,message).
-                         HandleWith(Say);
+           MessageHandler.ForTag("Say").
+                          Send(name,message).
         }
 
 
