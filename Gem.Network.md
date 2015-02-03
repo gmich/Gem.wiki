@@ -42,7 +42,8 @@ Using the fluent API or annotations you can create server - client events with e
 
 ## Server Setup
         
-            var server = new Server { Name = "MyServer" , 
+            var server = new Server { Name = "MyServer", 
+                                      Port = 14242,
                                       DebugListener = Console.Write };
 
             server.RunAsync();
