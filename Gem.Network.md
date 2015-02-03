@@ -4,7 +4,7 @@ Using the fluent API or annotations you can create server - client events with e
 
 ## Package Types
 
-        enum IncomingMessageTypes
+        enum MessageTypes
         {
              Hail,
     
