@@ -2,36 +2,51 @@ Gem.Network is a standalone library for creating client - server applications in
 
 Using the fluent API or annotations you can create server - client events with ease.
 
-## Enums
+## Package Types
 
-        IncomingMessageTypes
-
-        Hail,
+        enum IncomingMessageTypes
+        {
+             Hail,
     
-        ConnectionApproval,
+             ConnectionApproval,
 
-        NewClient,
+             NewClient,
                 
-        Disconnect,
+             Disconnect,
 
-        Discovery,
+             Discovery,
 
-        Data
-
+             Data
+         }
 
 ## Client Setup
 
-        string Name { get; set; }
+        private void Setup()
+        {
+            var client = new Client { ServerName = "MyServer" , 
+                                      IP = 127.0.0.1,
+                                      Port = 14242,
+                                      DebugListener = Console.Write };
+            client.RunAsync();
+        }
 
         public void Say(string name, string message)
         {
            Console.WriteLine(String.Format("{0} : {1}",name,message);
 
            NetworkConfig.ForTag("Say").
-                         AndMessageType(IncomingMessageTypes.Data).
-                         Send<string,string>(Name,message).
+                         Send<IncomingMessageTypes.Data>(name,message).
                          HandleWith(Say);
         }
 
 
- 
+## Server Setup
+        
+            var server = new Server { Name = "MyServer" , 
+                                      DebugListener = Console.Write };
+
+            server.RunAsync();
+
+            Thread.Sleep(1000);
+
+            server.Stop();     
