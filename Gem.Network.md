@@ -29,17 +29,16 @@ Using the fluent API or annotations you can create server - client events with e
                                       DebugListener = Console.Write };
             client.RunAsync();
 
-            NetworkConfig.ForTag("Say").
-                          CreateEvent<IncomingMessageTypes.Data>(typeof(string),typeof(string)).
-                          HandleWith("Say");
+            var messageHandler = NetworkConfig.ForTag("Chat")
+                                .CreateEvent(typeof(string),typeof(string))
+                                .HandleWith(this, "Say");
         }
 
         public void Say(string name, string message)
         {
-           Console.WriteLine(String.Format("{0} : {1}",name,message);
+            Console.WriteLine(String.Format("{0} : {1}",name,message);
 
-           MessageHandler.ForTag("Say").
-                          Send(name,message).
+            messageHandler.Send(name,message).
         }
 
 
