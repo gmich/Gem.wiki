@@ -4,7 +4,7 @@ Using the fluent API or annotations you can create server - client events with e
 
 ## Package Types
 
-        enum MessageTypes
+        enum MessageType
         {
              Hail,
     
@@ -29,18 +29,16 @@ Using the fluent API or annotations you can create server - client events with e
                                       DebugListener = Console.Write };
             client.RunAsync();
 
-            var messageHandler = NetworkConfig
-                                .ForTag("Chat")
-                                .AndType(MessageTypes.Data)
-                                .CreateEvent(typeof(string),typeof(string))
-                                .HandleWith(this, "Say");
+            var networkEvent = NetworkConfig["Default"]
+                                .Send(MessageType.Data)
+                                .HandleWith(this, Action<string,string>, x=>x.Say);
         }
 
         public void Say(string name, string message)
         {
             Console.WriteLine(String.Format("{0} : {1}",name,message);
 
-            messageHandler.Send(name,message).
+            networkEvent.Send(name,message).
         }
 
 
