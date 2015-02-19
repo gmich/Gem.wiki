@@ -30,8 +30,8 @@ Using the fluent API or annotations you can create server - client events with e
             client.RunAsync();
 
             var networkEvent = NetworkConfig["Default"]
-                                .Send(MessageType.Data)
-                                .HandleWith(this, Action<string,string>, x=>x.Say);
+                               .Send(MessageType.Data)
+                               .HandleWith(this, x => new Action<string,string>(x.Say));
         }
 
         public void Say(string name, string message)
