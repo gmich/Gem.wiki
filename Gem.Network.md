@@ -23,7 +23,7 @@ Using the fluent API or annotations you can create server - client events with e
 
 The client is the base class for sending or handling network incoming / outgoing messages. 
 
-You can follow the  [[client setup guide|wiki/Client]] to set up a network event.
+You can follow the  [[client setup guide|Client]] to set up a network event.
       
 
 ## Server Setup
