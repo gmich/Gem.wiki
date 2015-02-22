@@ -16,8 +16,8 @@
         void SetupNetworkEvent()
         {
             sayEvent = NetworkConfig["Default"]
-                             .Send(MessageType.Data)
-                             .HandleWith(this, x => new Action<string,string>(x.Say));
+                      .Send(MessageType.Data)
+                      .HandleWith(this, x => new Action<string,string>(x.Say));
         }
 
         public void Say(string name, string message)
