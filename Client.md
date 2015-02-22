@@ -24,7 +24,7 @@
         {
             Console.WriteLine(String.Format("{0} : {1}",name,message);
 
-            networkEvent.Send(name,message).
+            sayEvent.Send(name,message).
         }
 
 ###Abstract Network Message Flow
