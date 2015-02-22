@@ -1,16 +1,16 @@
-## Server Setup
+# Server Setup
 ##Start a server
         
-            var server = new Server { Name = "MyServer", 
-                                      Port = 14242,
-                                      DebugListener = Console.Write };
+          var server = new Server { Name = "MyServer", 
+                                    Port = 14242,
+                                    DebugListener = Console.Write };
 
-            server.RunAsync();
+          server.RunAsync();
 
 ##Register a command
 
-            NetworkConfig["Default"]
-                         .RegisterCommand(command:"echo",description:"Display Messages",
-                          callback:(host,command,args) 
-                                 => host.SendToAll(args[0]));
+          NetworkConfig["Default"]
+                       .RegisterCommand(command:"echo",description:"Display Messages",
+                        callback:(host,command,args) 
+                               => host.SendToAll(args[0]));
   
