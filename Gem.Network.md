@@ -26,14 +26,8 @@ The client is the base class for sending or handling network incoming / outgoing
 You can follow the  [[client setup guide|Client]] to set up a network event.
       
 
-## Server Setup
+## Server 
         
-            var server = new Server { Name = "MyServer", 
-                                      Port = 14242,
-                                      DebugListener = Console.Write };
+The server accepts all the client requests and sends responses. 
 
-            server.RunAsync();
-
-            Thread.Sleep(1000);
-
-            server.Stop();     
+You can follow the  [[server setup guide|Server]] to set up a server.   
