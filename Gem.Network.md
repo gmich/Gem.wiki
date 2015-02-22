@@ -19,28 +19,12 @@ Using the fluent API or annotations you can create server - client events with e
              Data
          }
 
-## Client Setup
+## Client
 
-        private void Setup()
-        {
-            var client = new Client { ServerName = "MyServer" , 
-                                      IP = 127.0.0.1,
-                                      Port = 14242,
-                                      DebugListener = Console.Write };
-            client.RunAsync();
+The client is the base class for sending or handling network incoming / outgoing messages. 
 
-            var networkEvent = NetworkConfig["Default"]
-                               .Send(MessageType.Data)
-                               .HandleWith(this, x => new Action<string,string>(x.Say));
-        }
-
-        public void Say(string name, string message)
-        {
-            Console.WriteLine(String.Format("{0} : {1}",name,message);
-
-            networkEvent.Send(name,message).
-        }
-
+You can follow the  [[client setup guide|wiki/Client]] to set up a network event.
+      
 
 ## Server Setup
         
