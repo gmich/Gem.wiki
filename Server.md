@@ -10,7 +10,8 @@
 ##Register a command
 
           NetworkConfig["Default"]
-                       .RegisterCommand(command:"echo",description:"Display Messages",
-                        callback:(host,command,args) 
-                               => host.SendToAll(args[0]));
+         .RegisterCommand(command:"echo",
+                          description:"Display Messages",
+                          callback:(host,command,args) 
+                          => host.SendToAll(args[0]));
   
