@@ -1,4 +1,6 @@
-Gem.Network is a standalone library for creating client - server applications in .NET.
+![Gem Network](https://raw.githubusercontent.com/gmich/Gem/master/Gem/Content/Misc/logonet.png)
+
+Gem Network is a standalone library for creating client - server applications in .NET.
 
 Using the fluent API or annotations you can create server - client events with ease.
 
