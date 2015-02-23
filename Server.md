@@ -1,5 +1,5 @@
-# Server Setup
-##Start a server
+## Server Setup
+###Start a server
         
           var server = new Server { Name = "MyServer", 
                                     Port = 14242,
@@ -7,7 +7,7 @@
 
           server.RunAsync();
 
-##Register a command
+###Register a command
 
           NetworkConfig["Default"]
          .RegisterCommand(command:"echo",
