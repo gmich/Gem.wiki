@@ -4,22 +4,6 @@ Gem Network is a standalone library for creating client - server applications in
 
 Using the fluent API or annotations you can create server - client events with ease.
 
-## Package Types
-
-        enum MessageType
-        {
-             Hail,
-    
-             ConnectionApproval,
-
-             NewClient,
-                
-             Disconnect,
-
-             Discovery,
-
-             Data
-         }
 
 ## Client
 
