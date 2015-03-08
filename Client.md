@@ -3,11 +3,27 @@
 
 ###Connect to a server
 
-         var client = new Client { ServerName = "MyServer" , 
-                                   IP = 127.0.0.1,
-                                   Port = 14242,
-                                   DebugListener = Console.Write };
-         client.RunAsync();
+         var client = new GemClient( Profile: "GemChat"
+                                     ServerName: "GemServer" , 
+                                     IP: "127.0.0.1",
+                                     Port: 14242);
+
+         client.RunAsync(() => new ConnectionApprovalMessage
+                                   { 
+                                       Message = "Incoming client",
+                                       Sender = "Example",
+                                       Password = "1234" 
+                                   });
+
+
+###Execute a console command
+
+         //The commands' output
+         GemNetworkDebugger.Echo = Console.WriteLine;
+
+         string command = "echo This is a test";
+         client.SendCommand(commmand);
+
 
 ###Network Outgoing Messages
 
@@ -15,9 +31,9 @@
 
         void SetupNetworkEvent()
         {
-            sayEvent = NetworkConfig["Default"]
-                      .Send(MessageType.Data)
-                      .HandleWith(this, x => new Action<string,string>(x.Say));
+           sayEvent = GemClient.Profile("GemChat")
+                     .CreateNetworkEvent
+                     .HandleWith(this, x => new Action<string,string>(x.Say));
         }
 
         public void Say(string name, string message)
