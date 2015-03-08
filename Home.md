@@ -10,4 +10,4 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 **[[Gem Network|Gem.Network]]**
 * [[Configure the network client|Client]] 
 * [[Start a server|Server]] 
-* [[The console|Server.Console]] 
+* [[The command host|Server.CommandHost]] 
