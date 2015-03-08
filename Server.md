@@ -1,17 +1,20 @@
 ## Server Setup
 ###Start a server
         
-          var server = new Server { Name = "MyServer", 
-                                    Port = 14242,
-                                    DebugListener = Console.Write };
-
+          var server = new GemServer(ProfileName: "GemProfile"
+                                     ServerName: "GemServer", 
+                                     Port: 14242,
+                                     MaxConnections: 10,
+                                     Password: "123456"
+                                     RequirePassword: true );
           server.RunAsync();
 
 ###Register a command
-
-          NetworkConfig["Default"]
+    
+          GemServer
          .RegisterCommand(command:"echo",
                           description:"Display Messages",
-                          callback:(host,command,args) 
+                          requiresAuthorization: false,
+                          callback:(host, senderConnection, command,args) 
                           => host.SendToAll(args[0]));
   
