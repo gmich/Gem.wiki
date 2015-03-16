@@ -1,4 +1,4 @@
-![Gem Network](https://raw.githubusercontent.com/gmich/Gem/master/Gem/Content/Misc/logonet.png)
+![Gem Network](https://raw.githubusercontent.com/gmich/Gem/master/Gem.Engine/Content/Misc/logonet.png)
 
 Gem Network is a standalone library for creating client - server applications in .NET.
 
