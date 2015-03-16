@@ -1,4 +1,4 @@
-![Gem](https://raw.githubusercontent.com/gmich/Gem/master/Gem/Content/Misc/gemlogo.png)
+![Gem](https://raw.githubusercontent.com/gmich/Gem/master/Gem.Engine/Content/Misc/gemlogo.png)
 
 ## Introduction
 Welcome to the Gem wiki, the source of Gem's documentation.
