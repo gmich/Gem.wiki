@@ -52,6 +52,6 @@ Additionally, you can chain HandleIncoming and GenerateSendEvent
 	                             .HandleIncoming(package =>
 	                             {
 	                                 Console.WriteLine("{0} is at X:{1} Y:{2}",
-                                                        package.Name, package.X, package.Y);
+                                                package.Name, package.X, package.Y);
 	                             })
                                  .GenerateSendEvent();
