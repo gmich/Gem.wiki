@@ -45,4 +45,4 @@
 
 ###Abstract Network Message Flow
 
-<img src="https://raw.githubusercontent.com/gmich/Gem/master/Gem/Content/Misc/aclient_messageflow.png" width="658" height="588" alt="Message Flow" title="Abstract Network Message Flow" hspace="10" align="left">  
+<img src="https://raw.githubusercontent.com/gmich/Gem/master/Gem.Engine/Content/Misc/aclient_messageflow.png" width="658" height="588" alt="Message Flow" title="Abstract Network Message Flow" hspace="10" align="left">  
