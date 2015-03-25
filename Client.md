@@ -63,7 +63,7 @@
          //The commands' output
          GemNetworkDebugger.Echo = Console.WriteLine;
 
-         string command = "echo This is a test";
+         string command = "echo i'm executing commands remotely!!!";
          GemClient.SendCommand(commmand);
 
 ###Notify the server
@@ -72,7 +72,7 @@
 
 ###Send Messages via Network Package
 
-Simply by decorationg your POCO class with the `[NetworkPackage("profile")]` attribute
+Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attribute
 
 [[More info about network packages|NetworkPackages]] 
 
