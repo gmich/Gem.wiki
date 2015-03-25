@@ -40,7 +40,7 @@
 
 ###Send Messages via Network Package
 
-Simply by decorationg your POCO class with the `[NetworkPackage("profile")]` attribute
+Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attribute
 
 [[More info about network packages|NetworkPackages]] 
 
