@@ -19,7 +19,7 @@
          client.Disconnect();
 
 
-###Specify behavior
+###Configure behavior
 
 
 `OnReceivedServerNotification` A server notification is received
