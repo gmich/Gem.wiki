@@ -22,10 +22,19 @@
          GemNetworkDebugger.Echo = Console.WriteLine;
 
          string command = "echo This is a test";
-         client.SendCommand(commmand);
+         GemClient.SendCommand(commmand);
 
+###Notify the server
 
-###Network Outgoing Messages
+        GemClient.SendNotification("what's up?");
+
+###Send Messages via Network Package
+
+Simply by decorationg your POCO class with the `NetworkPackage("profile") attribute
+
+[[More info about network packages|NetworkPackages]] 
+
+###Lightweight Network Outgoing Messages
 
         INetworkEvent sayEvent;
 
