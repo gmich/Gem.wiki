@@ -2,7 +2,7 @@
 
 Network packages are used for communication between clients and servers
 
-Annotate your class with the NetworkPackage(string profile) attribute
+Decorate your class with the `[NetworkPackage("profile")]` attribute
 
         [NetworkPackage("ExampleGame")]
 	    public class Package
