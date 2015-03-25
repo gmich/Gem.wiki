@@ -1,7 +1,7 @@
 
 ## Client Setup
 
-###Connect to a server
+###Connect / Disconnect to a server
 
          var client = new GemClient( Profile: "GemChat"
                                      ServerName: "GemServer" , 
@@ -14,7 +14,41 @@
                                        Sender = "Example",
                                        Password = "1234" 
                                    });
+         //....
+         //....
+         client.Disconnect();
 
+
+###Specify behavior
+
+* OnReceivedServerNotification
+* HandleErrors
+* HandleWarnings
+* WhenConnected
+* OnConnecting
+* OnDisconnected
+* OnDisconnecting
+
+         //This action is invoked when a server notification is received
+         GemClient.Profile("GemChat")
+                  .OnReceivedServerNotification((notification)=>
+                  { 
+                       (notification.Type==NotificationTypes.Message)?
+                       Console.WriteLine("Received message {0}",notification.Message) :
+                       Console.WriteLine("Received unhandled notification")?
+                  });
+
+         //This action is invoked when the client connects
+         GemClient.Profile("GemChat")
+                  .OnConnected((client,incomingMessage)=>
+                  { 
+                       Console.WriteLine("Connected to {0}",
+                                         incomingMessage.SenderConnection);
+                       this.NotifyOthers();
+                  }
+                  //this indicates if the behavior is appended or overrides the previous behaviors
+                  append:true);
+                     
 
 ###Execute a console command
 
