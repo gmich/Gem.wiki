@@ -40,9 +40,10 @@
          GemClient.Profile("GemChat")
                   .OnReceivedServerNotification((notification)=>
                   { 
-                       (notification.Type==NotificationTypes.Message)?
-                       Console.WriteLine("Received message {0}",notification.Message) :
-                       Console.WriteLine("Received unhandled notification")?
+                      (notification.Type==NotificationTypes.Message)?
+                      Console.WriteLine("Received message {0}",
+                                         notification.Message) :
+                      Console.WriteLine("Received unhandled notification");
                   });
 
          GemClient.Profile("GemChat")
@@ -52,7 +53,8 @@
                                          incomingMessage.SenderConnection);
                        this.NotifyOthers();
                   }
-                  //this indicates if the behavior is appended or overrides the previous behaviors
+                  //this indicates if the behavior is appended 
+                  //or overrides the previous behaviors
                   append:true);
                      
 
