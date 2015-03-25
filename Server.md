@@ -17,4 +17,9 @@
                           requiresAuthorization: false,
                           callback:(host, senderConnection, command,args) 
                           => host.SendToAll(args[0]));
-  
+
+
+###ExecuteCommand 
+
+       GemServer.ExecuteCommand("echo i'm executing commands");
+       GemServer.ExecuteCommand(sender, "i'm remotely executing commands");
