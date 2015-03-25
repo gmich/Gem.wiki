@@ -21,15 +21,22 @@
 
 ###Specify behavior
 
-* OnReceivedServerNotification
-* HandleErrors
-* HandleWarnings
-* WhenConnected
-* OnConnecting
-* OnDisconnected
-* OnDisconnecting
 
-         //This action is invoked when a server notification is received
+`OnReceivedServerNotification` A server notification is received
+
+`HandleErrors` An error has occurred
+
+`HandleWarnings` A warning has occurred
+
+`OnConnected` Connects
+
+`OnConnecting` Is initiating handshake
+
+`OnDisconnected` Disconnects
+
+`OnDisconnecting` Sends a disconnect message
+
+
          GemClient.Profile("GemChat")
                   .OnReceivedServerNotification((notification)=>
                   { 
@@ -38,7 +45,6 @@
                        Console.WriteLine("Received unhandled notification")?
                   });
 
-         //This action is invoked when the client connects
          GemClient.Profile("GemChat")
                   .OnConnected((client,incomingMessage)=>
                   { 
