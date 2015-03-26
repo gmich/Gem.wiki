@@ -78,21 +78,34 @@ Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attr
 
 ###Lightweight Network Outgoing Messages
 
-        INetworkEvent sayEvent;
+         INetworkEvent sayEvent = GemClient.Profile("GemChat")
+                      .CreateNetworkEvent
+                      //creates a network event that sends two strings 
+                      //and handles the incoming message with Say()
+                      .HandleWith(this, x => new Action<string,string>(x.Say));
 
-        void SetupNetworkEvent()
-        {
-           sayEvent = GemClient.Profile("GemChat")
-                     .CreateNetworkEvent
-                     .HandleWith(this, x => new Action<string,string>(x.Say));
-        }
+         sayEvent.Send(name,message).
 
-        public void Say(string name, string message)
-        {
-            Console.WriteLine(String.Format("{0} : {1}",name,message);
+The incoming message is handled by the function Say() that its signature matches `Action<string,string>`
 
-            sayEvent.Send(name,message).
-        }
+         public void Say(string name, string message)
+         {
+             Console.WriteLine(String.Format("{0} : {1}",name,message);           
+         }
+
+You can get how long the client is running by using
+
+        INetworkEvent onLocationChange = GemClient.Profile("Shooter")
+                                        .CreateNetworkEventWithRemoteTime
+                                        .AndHandleWith(this, x =>
+                                         new Action<string, string, double>(x.Say));
+
+And by changing the method's signature to
+
+          public void Say(string name, string message,double time)
+          {
+             Console.WriteLine(String.Format("{0} - {1} : {2}",time, name, message);           
+          }
 
 ###Abstract Network Message Flow
 
