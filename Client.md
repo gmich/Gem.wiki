@@ -102,10 +102,10 @@ You can get how long the client is running by using
 
 And by changing the method's signature to
 
-          public void Say(string name, string message, double time)
-          {
-             Console.WriteLine(String.Format("{0} - {1} : {2}", time, name, message);           
-          }
+       public void Say(string name, string message, double time)
+       {
+           Console.WriteLine(String.Format("{0} - {1} : {2}", time, name, message);           
+       }
 
 ###Abstract Network Message Flow
 
