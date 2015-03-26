@@ -95,10 +95,10 @@ The incoming message is handled by the function Say() that its signature matches
 
 You can get how long the client is running by using
 
-        INetworkEvent onLocationChange = GemClient.Profile("Shooter")
-                                        .CreateNetworkEventWithRemoteTime
-                                        .AndHandleWith(this, x =>
-                                         new Action<string, string, double>(x.Say));
+        INetworkEvent onSay = GemClient.Profile("Shooter")
+                                       .CreateNetworkEventWithRemoteTime
+                                       .AndHandleWith(this, x =>
+                                        new Action<string, string, double>(x.Say));
 
 And by changing the method's signature to
 
