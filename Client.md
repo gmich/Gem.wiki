@@ -84,13 +84,13 @@ Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attr
                       //and handles the incoming message with Say()
                       .HandleWith(this, x => new Action<string,string>(x.Say));
 
-         sayEvent.Send(name,message).
+         sayEvent.Send(name, message).
 
 The incoming message is handled by the function Say() that its signature matches `Action<string,string>`
 
          public void Say(string name, string message)
          {
-             Console.WriteLine(String.Format("{0} : {1}",name,message);           
+             Console.WriteLine(String.Format("{0} : {1}", name, message);           
          }
 
 You can get how long the client is running by using
@@ -102,9 +102,9 @@ You can get how long the client is running by using
 
 And by changing the method's signature to
 
-          public void Say(string name, string message,double time)
+          public void Say(string name, string message, double time)
           {
-             Console.WriteLine(String.Format("{0} - {1} : {2}",time, name, message);           
+             Console.WriteLine(String.Format("{0} - {1} : {2}", time, name, message);           
           }
 
 ###Abstract Network Message Flow
