@@ -10,7 +10,8 @@
                                         IPorHost = "127.0.0.1",
                                         Port = 14242,
                                         DisconnectMessage = "bye"
-                                    },  PackageConfig.TCP);
+                                    }, 
+                                    PackageConfig.TCP);
 
          client.RunAsync(() => new ConnectionApprovalMessage
                                    { 
