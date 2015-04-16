@@ -3,7 +3,8 @@
 
 ###Connect / Disconnect to a server
 
-         var client = new GemClient(profile: "DefaultProfile", new ConnectionConfig
+         var client = new GemClient(profile: "DefaultProfile", 
+                                    new ConnectionConfig
                                     {
                                         ServerName = "Server",
                                         IPorHost = "127.0.0.1",
