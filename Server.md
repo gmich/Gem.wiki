@@ -1,17 +1,19 @@
 ## Server Setup
 ###Start / Close a server
         
-          var server = new GemServer(profile: "DefaultProfile", new ServerConfig
-                                    {
-                                        Name = "MyServer",
-                                        Port = 14242,
-                                        EnableUPnP = false,
-                                        MaxConnections = 10,
-                                        Password = "1234",
-                                        ConnectionTimeout = 5.0f,
-                                        MaxConnectionAttempts = 5,
-                                        RequireAuthentication = true
-                                    },  PackageConfig.UDP);
+          var server = new GemServer(profile: "DefaultProfile",
+                                     new ServerConfig
+                                     {
+                                         Name = "MyServer",
+                                         Port = 14242,
+                                         EnableUPnP = false,
+                                         MaxConnections = 10,
+                                         Password = "1234",
+                                         ConnectionTimeout = 5.0f,
+                                         MaxConnectionAttempts = 5,
+                                         RequireAuthentication = true
+                                     },  
+                                     PackageConfig.UDP);
           server.RunAsync();
           //...
           //...
