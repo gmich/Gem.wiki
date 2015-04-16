@@ -3,10 +3,13 @@
 
 ###Connect / Disconnect to a server
 
-         var client = new GemClient( Profile: "GemChat"
-                                     ServerName: "GemServer" , 
-                                     IP: "127.0.0.1",
-                                     Port: 14242);
+         var client = new GemClient(profile: "DefaultProfile", new ConnectionConfig
+                                    {
+                                        ServerName = "Server",
+                                        IPorHost = "127.0.0.1",
+                                        Port = 14242,
+                                        DisconnectMessage = "bye"
+                                    },  PackageConfig.TCP);
 
          client.RunAsync(() => new ConnectionApprovalMessage
                                    { 
