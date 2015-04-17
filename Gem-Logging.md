@@ -39,25 +39,28 @@ Format Template options:
 
 You can add your own formatting rules by adding a `new FormattingRule(Regex pattern, Func<string, string> replacementRule)` to `appender.AddFormatingRules(ActionAppender.FormattingRule[] rules)`
 
-     new FormattingRule(pattern: new Regex("%Date{.*}",RegexOptions.Compiled),
-                        replacementRule: 
-                        msg => String.Format(msg.Replace("%Date", ""), DateTime.Now)   
+      new FormattingRule(pattern: new Regex("%Date{.*}",RegexOptions.Compiled),
+                         replacementRule: 
+                         msg => String.Format(msg.Replace("%Date", ""),
+                                              DateTime.Now)   
 
 ###ConfigurableAppender
 
 Additionally you can use the ConfigurableAppender to invoke an action prior an event.
 The configurableAppender has the following options    
     
-       Action<TAppender> Info 
-       Action<TAppender> Debug 
-       Action<TAppender> Warn 
-       Action<TAppender> Error 
-       Action<TAppender> Fatal 
+      Action<TAppender> Info 
+      Action<TAppender> Debug 
+      Action<TAppender> Warn 
+      Action<TAppender> Error 
+      Action<TAppender> Fatal 
  
-       ConfigurableAppender
-       .Create(new ActionAppender(echo: Console.WriteLine),
-               options =>
-               {
-                   options.Info = appender => Console.BackgroundColor = ConsoleColor.Yellow
-                   options.Error = appender => Console.BackgroundColor = ConsoleColor.Red
-               });
+      ConfigurableAppender
+      .Create(new ActionAppender(echo: Console.WriteLine),
+              options =>
+              {
+                  options.Info = 
+                  appender => Console.BackgroundColor = ConsoleColor.Yellow
+                  options.Error = 
+                  appender => Console.BackgroundColor = ConsoleColor.Red
+              });
