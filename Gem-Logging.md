@@ -32,9 +32,9 @@ The ActionAppender implements IAppender and takes an Action<string> and a format
 
 Format Template options:
 
-       %Verbosity - The output verbosity
+       %Verbosity - The event's verbosity
        %Date{pattern} - The DateTime.Now %Date{0} for default
-       %Message - The output message
+       %Message - The event's message
        %NewLine - Environment.NewLine
 
 You can add your own formatting rules by adding a `new FormattingRule(Regex pattern, Func<string, string> replacementRule)` to `appender.AddFormatingRules(ActionAppender.FormattingRule[] rules)`
