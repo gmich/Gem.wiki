@@ -64,3 +64,19 @@ The configurableAppender has the following options
                   options.Error = 
                   appender => Console.BackgroundColor = ConsoleColor.Red
               });
+
+###Third Party Logging Frameworks
+
+**Log4Net**
+
+You can log using your log4net configuration by registering the `Log4NetWrapper` class 
+
+        new Log4NetWrapper(string appenderRef)
+        new Log4NetWrapper(log4net.ILog logger)
+
+**NLog**
+
+You can log using your NLog configuration by registering the `NLogWrapper` class 
+
+        new NLogWrapper(string appenderRef)
+        new NLogWrapper(NLog.Logger logger)
