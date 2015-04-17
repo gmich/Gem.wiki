@@ -39,9 +39,9 @@ Format Template options:
 
 You can add your own formatting rules by adding a `new FormattingRule(Regex pattern, Func<string, string> replacementRule)` to `appender.AddFormatingRules(ActionAppender.FormattingRule[] rules)`
 
-       new FormattingRule(pattern: new Regex("%Date{.*}",RegexOptions.Compiled),
-                          replacementRule: 
-                          msg => String.Format(msg.Replace("%Date", ""), DateTime.Now)    
+     new FormattingRule(pattern: new Regex("%Date{.*}",RegexOptions.Compiled),
+                        replacementRule: 
+                        msg => String.Format(msg.Replace("%Date", ""), DateTime.Now)   
 
 ###ConfigurableAppender
 
