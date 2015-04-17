@@ -1,4 +1,4 @@
-##Log Gem's output messages
+##Log Gem's events
 
 Gem uses a logging facade to log various events.
 You can implement your own appender to intercept and format Gem's messages. 
