@@ -17,5 +17,6 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 * [[Controls|Gem-Gui#controls]] 
 * [[Layout|Gem-Gui#layout]] 
 * [[Events|Gem-Gui#events]] 
+* [[Options|Gem-Gui#options]] 
 * [[Styles|Gem-Gui#styles]] 
 * [[Example|Gem-Gui#example]] 
