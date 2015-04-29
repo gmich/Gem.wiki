@@ -104,7 +104,8 @@ Style has render style parameters an instance of ABatchDrawable which renders us
                                  sizeX: 50,
                                  sizeY: 50);
 
-    myButton.Style = StyleFactory.ButtonDefault
+    myButton.FluentBuild
+            .Style(StyleFactory.ButtonDefault)
             .Text("Click me")
             .TextColor(Color.Red)
             .BackgroundColor(Color.White)
