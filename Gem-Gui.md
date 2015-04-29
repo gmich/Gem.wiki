@@ -79,10 +79,12 @@ Style has render style parameters an instance of ABatchDrawable which renders us
 
      StyleFactory.Add("CustomStyle", 
                       new RenderStyleParameters(),
-                      new DrawDetailed()
+                      DrawStyle.Detailed,
                       (element,style)=> {
-                          element.GotFocus+= (element,args) => style.Transparency = 1.0f;
-                          element.LostFocus+= (element,args) => style.Transparency = 0.5f;
+                          element.GotFocus +=
+                          (element,args) => style.Transparency = 1.0f;
+                          element.LostFocus += 
+                          (element,args) => style.Transparency = 0.5f;
                       });
      myButton.Style = StyleFactory["CustomStyle"];
 
