@@ -12,3 +12,6 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 * [[Start a server|Server]] 
 * [[The command host|Server.CommandHost]] 
 * [[Client-Server communication|NetworkPackages]] 
+
+**Gem Gui**
+* [[Controls|Gem Gui]] 
