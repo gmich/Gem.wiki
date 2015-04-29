@@ -109,7 +109,7 @@ Style has render style parameters an instance of ABatchDrawable which renders us
             .Text("Click me")
             .TextColor(Color.Red)
             .BackgroundColor(Color.White)
-            .OnClick += (element,args) => Log.Info("i clicked my button");
+            .OnClick((element,args) => Log.Info("i clicked my button"));
 
     var group = GemGui.Groups.GridLayout;
     group.Assign(myLabel,myButton);
