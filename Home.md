@@ -13,5 +13,9 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 * [[The command host|Server.CommandHost]] 
 * [[Client-Server communication|NetworkPackages]] 
 
-**Gem Gui**
-* [[Controls|Gem Gui]] 
+**[[Gem Gui|Gem Gui]]**
+* [[Controls|Gem-Gui#controls]] 
+* [[Layout|Gem-Gui#layout]] 
+* [[Events|Gem-Gui#events]] 
+* [[Styles|Gem-Gui#styles]] 
+* [[Example|Gem-Gui#example]] 
