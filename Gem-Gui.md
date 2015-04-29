@@ -1,12 +1,12 @@
-Gem Gui is a customisable Gui engine for rendering controls MonoGame.
+Gem Gui is a customizable Gui engine for rendering controls MonoGame.
 
 ## Controls
 
-### Initialize a new control
+**Create a new control**
 
        var button = GemGui.Button(int x, int y, int sizeX, int sizeY);
 
-### Available Controls
+**Available Controls**
 
        Button(int x, int y, int sizeX, int sizeY)
        ImageButton(Texture2D image, int x, int y, int sizeX, int sizeY)
@@ -22,10 +22,10 @@ Gem Gui is a customisable Gui engine for rendering controls MonoGame.
       
 **Methods**
 
-     void Transform(Action<AControl,double> transformation) //the current control and the elapsed time
+     //the current control and the elapsed time
+     void Transform(Action<AControl,double> transformation) 
      void AddTransformation(ITransformation transformation)
-     void Update(double deltaTime);
-     void Draw(ABatchDrawable manager);
+     bool HasFocus { get; set; }
 
 ## Layout
 
@@ -34,7 +34,7 @@ Assign the controls into groups
       var listGroup = GemGui.Groups.ListGroup
       listGroup.Assign(buttonOk,buttonCancel)
 
-### Available Groups
+**Available Groups**
       ListLayout
       LinearLayout
       GridLayout
@@ -43,20 +43,26 @@ Assign the controls into groups
 
 Events respond to touch / mouse and keyboard. It is decided by the AggregationContext according to the hardware settings.
 
-        event EventHandler GotFocus;
-        event EventHandler LostFocus;
-        event EventHandler Clicked;
-        event EventHandler GotMouseCapture;
-        event EventHandler LostMouseCapture;
-        event EventHandler DragEnter;
-        event EventHandler DragLeave;
+        event GotFocus;
+        event LostFocus;
+        event Clicked;
+        event GotMouseCapture;
+        event LostMouseCapture;
+        event DragEnter;
+        event DragLeave;
 
+##Options
 
+        bool Visible
+        bool FocusEnabled
+        bool Enabled
+        bool HoverEnabled
+        
 ##Styles
 
 Style has render style parameters an instance of ABatchDrawable which renders using spriteBatch and render instructions upon multiple events
 
-### Render Style Parameters
+**Render Style Parameters**
 
         float Transparency 
         Vector2 Scale
@@ -65,11 +71,11 @@ Style has render style parameters an instance of ABatchDrawable which renders us
         SpriteEffects SpriteEffect
 
 
-### Predefined
+**Predefined**
   
       myButton.Style = StyleFactory.ButtonDefault;
 
-### Add a custom style
+**Add a custom style**
 
      StyleFactory.Add("CustomStyle", 
                       new RenderStyleParameters(),
@@ -80,7 +86,8 @@ Style has render style parameters an instance of ABatchDrawable which renders us
                       });
      myButton.Style = StyleFactory["CustomStyle"];
 
-###Example
+
+##Example
 
     var myLabel = GemGui.Label(font: FontContainer["Segoe_10"],
                                x: 10,
