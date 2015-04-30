@@ -2,7 +2,7 @@ Gem Gui is a customizable Gui engine for rendering controls MonoGame.
 
 ## Controls
 
-**Create a new control**
+You can create controls via the GemGui static factory class
 
        var button = GemGui.Button(int x, int y, int sizeX, int sizeY);
 
@@ -13,29 +13,31 @@ Gem Gui is a customizable Gui engine for rendering controls MonoGame.
        Label(Spritefont font, int x, int y, int sizeX, int sizeY, string text)
        TextField(int x,int y,int sizeX, int sizeY)
 
-**Fields**
+Each control has the following fields which are described bellow
 
       ViewEvents Events;
       RenderStyle Style;
       ControlOptions Options;
       Region Region;
       
-**Methods**
+and the following methods
 
      //the current control and the elapsed time
      void Transform(Action<AControl,double> transformation) 
      void AddTransformation(ITransformation transformation)
-     bool HasFocus { get; set; }
+     vod SetFocus()
 
 ## Layout
 
-Assign the controls into groups
+
+The controls can be assigned into layout groups
 
       var listGroup = GemGui.Groups.ListGroup
       listGroup.Assign(buttonOk,buttonCancel)
 
 **Available Groups**
-      ListLayout
+
+      ListLayout(Orientation orientation)
       LinearLayout
       GridLayout
 
@@ -60,7 +62,7 @@ Events respond to touch / mouse and keyboard. It is decided by the AggregationCo
         
 ##Styles
 
-Style has render style parameters an instance of ABatchDrawable which renders using spriteBatch and render instructions upon multiple events
+A style has render style parameters an instance of ABatchDrawable which renders using spriteBatch and render instructions upon multiple events
 
 **Render Style Parameters**
 
@@ -71,7 +73,7 @@ Style has render style parameters an instance of ABatchDrawable which renders us
         SpriteEffects SpriteEffect
 
 
-**Predefined**
+**Predefined Styles**
   
       myButton.Style = StyleFactory.ButtonDefault;
 
