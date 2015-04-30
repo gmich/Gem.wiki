@@ -1,4 +1,4 @@
-Gem Gui is a customizable Gui engine for rendering controls MonoGame.
+Gem Gui is a customizable Gui engine for rendering controls in MonoGame.
 
 ## Controls
 
