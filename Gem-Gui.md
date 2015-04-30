@@ -13,19 +13,17 @@ You can create controls via the GemGui static factory class
        Label(Spritefont font, int x, int y, int sizeX, int sizeY, string text)
        TextField(int x,int y,int sizeX, int sizeY)
 
-Each control has the following fields which are described bellow
+Each control has the following fields and methods which are described bellow
 
-      ViewEvents Events;
-      RenderStyle Style;
-      ControlOptions Options;
-      Region Region;
+      ViewEvents Events
+      RenderStyle Style
+      ControlOptions Options
+      Region Region
       
-and the following methods
-
-     //the current control and the elapsed time
-     void Transform(Action<AControl,double> transformation) 
-     void AddTransformation(ITransformation transformation)
-     vod SetFocus()
+      //the current control and the elapsed time
+      void Transform(Action<AControl,double> transformation) 
+      void AddTransformation(ITransformation transformation)
+      vod SetFocus()
 
 ## Layout
 
