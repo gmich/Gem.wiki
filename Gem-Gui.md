@@ -121,7 +121,7 @@ Defaults are the Manual alignments.
 IAlignmentTransition describes how a transition is performed when an alignment occurs. It can be either FixedTransition() which the text takes the alignment position directly, or SmoothTransition() which makes the text "move" towards the aligned position.
 The alignment takes into account the IText's padding.
 
-##Events
+###Events
 
 Events can respond to touch / mouse / keyboard / gamepad. It is decided by the AggregationTarget passed to the GemGui's constructor. If the hardware doesn't support it then nothing happens.
 
@@ -142,7 +142,7 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the A
         All = Mouse | Keyboard | GamePad | Touch
     }
 
-##Options
+###Options
 
         [DefaultValue(true)]
         bool IsVisible { get; set; }
@@ -156,7 +156,7 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the A
         [DefaultValue(true)]
         public bool IsFocusEnabled { get; set; }
         
-##RenderParameters
+###RenderParameters
 
 A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
 
@@ -182,7 +182,7 @@ A style has render style parameters an instance of IControlDrawable and ITextDra
         public SpriteEffects SpriteEffect { get; set; }
 
 
-##Sprites
+###Sprites
 
 A Control may hold multiple sprites. Each sprite instance defines two properties and a private readonly sprite container.
 
