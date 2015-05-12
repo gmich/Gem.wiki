@@ -86,3 +86,10 @@ You can define your own transition logic by passing an ITransition instance to t
                TimeSpan.FromSeconds(0.5),
                (state, progress, target, batch) =>
                batch.Draw(target, Vector2.Zero, Color.White * progress));
+
+
+###Render something in the background
+
+If you want to render something in the gui's background you can use the EventHandler<SpriteBatch> DrawWith event
+
+         gui.DrawWith += (sender, batch) => RenderBackground(batch);
