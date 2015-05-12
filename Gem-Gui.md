@@ -118,7 +118,11 @@ The AlignmentContext has the text to control alignment properties. Alignment is 
 
 The Alignments can be instantiated buy a static property in the HorizontalAlignment / VerticalAlignment class.
 Defaults are the Manual alignments.
+
 IAlignmentTransition describes how a transition is performed when an alignment occurs. It can be either FixedTransition() which the text takes the alignment position directly, or SmoothTransition() which makes the text "move" towards the aligned position.
+
+Additionally you can implement IVerticalAlignable / IHorizontalAlignable for your own alignment logic.
+
 The alignment takes into account the IText's padding.
 
 ###Events
