@@ -2,14 +2,14 @@ Gem Gui is a customizable Gui engine for rendering controls in MonoGame.
 
 ## Controls
 
-You can create controls via the GemGui instance
+You can create controls via the GemGui instance.
                       
          GemGui(Game game,
                 AggregationTarget aggregationTarget = AggregationTarget.All,
                 ControlTarget controlTarget = ControlTarget.Irrelevant,
                 IConfigurationResolver resolver = null)
 
-Example
+Example:
 
        var gui = new GemGui(this);
        var button = gui.Button(int x,
@@ -18,7 +18,7 @@ Example
                                int sizeY, 
                                Style style);
 
-Each control implements the abstract class AControl which has the following properties and methods
+Each control implements the abstract class AControl which has the following properties and methods.
 
       Rendering.Sprite Sprite { get; set; }
       IText Text { get; set; }
@@ -207,11 +207,12 @@ and switch to the new sprite with
 
 You can create controls using the Gem.Gui.Fluent API.
 
-Example
+Example:
+
             var myButton=
                gui.Button(x: 20, y: 20, 
-                         sizeX:100, sizeY: 100, 
-                         style: Style.Transparent)
+                          sizeX:100, sizeY: 100, 
+                          style: Style.Transparent)
                .Color(Color.White)
                .Text("MyButton", gui.Fonts["segoe-10"])
                .TextColor(Color.Black)
