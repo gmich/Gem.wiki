@@ -46,10 +46,13 @@ By changing the TransparentControlStyle's properties you can make your own effec
 
         [DefaultValue(1.0f)]
         public float FocusAlpha { get; set; }
+
         [DefaultValue(0.8f)]
         public float HoverAlpha { get; set; }
+
         [DefaultValue(0.6f)]
         public float DefaultAlpha { get; set; }
+
         [DefaultValue(4.0f)]
         public float AlphaLerpStep { get; set; }
 
@@ -63,15 +66,45 @@ The disposable holds the reference to the list and the current transformation. D
 
 There are two predefined transformations. 
 
-The PredicateTransformation is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
+* The PredicateTransformation is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
 
-      public PredicateTransformation(Predicate<AControl> expirationPredicate, 
-                                     Action<double, AControl> transformer)
+       public PredicateTransformation(Predicate<AControl> expirationPredicate, 
+                                      Action<double, AControl> transformer)
 
 
-The TimedTransformation is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
+       button.AddTransformation(new PredicateTransformation(control=> control.Region.Position.X==0.0f,
+                                                           (deltaTime,control)=> control.RegionPosition.X--);
 
-        public TimedTransformation(double duration, Action<double, AControl> transformer)
+* The TimedTransformation is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
+
+        public TimedTransformation(double duration, 
+                                   Action<double, AControl> transformer)
+
+
+### Text
+
+Each control has an optional IText instance which represents the controls' readable label. 
+The IText has the following members 
+
+        event EventHandler<TextEventArgs> OnTextChanged;
+        Region Region { get; set;  }
+        Padding Padding { get; set; }
+        SpriteFont Font { get;  }
+        string Value { get; set; }        
+        IRenderStyle RenderStyle { get; set; }        
+        RenderParameters RenderParameters { get; set; }
+        Alignment.AlignmentContext Alignment { get; set; }
+
+
+The AlignmentContext has the text to control alignment properties. Alignment is performed when a control changes size or manualy.
+
+        IHorizontalAlignable HorizontalAlignment { get; set; }
+        IVerticalAlignable VerticalAlignment { get; set; }
+        IAlignmentTransition Transition { get; set; }
+
+The Alignments can be instantiated buy a static property in the HorizontalAlignment / VerticalAlignment class.
+Defaults are the Manual alignments.
+IAlignmentTransition describes how a transition is performed when an alignment occurs. It can be either FixedTransition() which the text takes the alignment position directly, or SmoothTransition() which makes the text "move" towards the aligned position.
 
 ## Layout
 
@@ -99,63 +132,29 @@ Events respond to touch / mouse and keyboard. It is decided by the AggregationCo
 
 ##Options
 
-        bool Visible
-        bool FocusEnabled
-        bool Enabled
-        bool HoverEnabled
+        [DefaultValue(true)]
+        bool IsVisible { get; set; }
+        [DefaultValue(true)]
+        bool IsEnabled { get; set; }
+        [DefaultValue(true)]
+        bool IsHoverEnabled { get; set; }
+        [DefaultValue(true)]
+        public bool IsFocusEnabled { get; set; }
         
 ##Styles
 
-A style has render style parameters an instance of ABatchDrawable which renders using spriteBatch and render instructions upon multiple events
+A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
 
-**Render Style Parameters**
+**Render Parameters**
 
-        float Transparency 
-        Vector2 Scale
-        float Rotation
-        Color Color
-        SpriteEffects SpriteEffect
-
-
-**Predefined Styles**
-  
-      myButton.Style = StyleFactory.ButtonDefault;
-
-**Add a custom style**
-
-     StyleFactory.Add("CustomStyle", 
-                      new RenderStyleParameters(),
-                      DrawStyle.Detailed,
-                      (element,style)=> {
-                          element.GotFocus +=
-                          (element,args) => style.Transparency = 1.0f;
-                          element.LostFocus += 
-                          (element,args) => style.Transparency = 0.5f;
-                      });
-     myButton.Style = StyleFactory["CustomStyle"];
-
-
-##Example
-
-    var myLabel = GemGui.Label(font: FontContainer["Segoe_10"],
-                               x: 10,
-                               y: 10,
-                               sizeX: 100,
-                               sizeY: 30,
-                               text: "Hello");
-    myLabel.VerticalAlignment = VerticalAlignment.Center;
-    
-    var myButton = GemGui.Button(x: 10,
-                                 y: 50,
-                                 sizeX: 50,
-                                 sizeY: 50);
-
-    myButton.FluentBuild
-            .Style(StyleFactory.ButtonDefault)
-            .Text("Click me")
-            .TextColor(Color.Red)
-            .BackgroundColor(Color.White)
-            .OnClick((element,args) => Log.Info("i clicked my button"));
-
-    var group = GemGui.Groups.GridLayout;
-    group.Assign(myLabel,myButton);
+        public Vector2 Origin { get; set; }
+        public Color Color { get; set; }
+        public Vector2 Scale { get; set; }        
+        [DefaultValue(1.0f)]
+        public float Transparency { get; set; }        
+        [DefaultValue(1.0f)]
+        public float Layer { get; set; }
+        [DefaultValue(0.0f)]
+        public float Rotation { get; set; }
+        [DefaultValue(SpriteEffects.None)]
+        public SpriteEffects SpriteEffect { get; set; }
