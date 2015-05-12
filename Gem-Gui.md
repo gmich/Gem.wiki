@@ -68,12 +68,12 @@ There are two predefined transformations.
 
 * The PredicateTransformation is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
 
-       public PredicateTransformation(Predicate<AControl> expirationPredicate, 
-                                      Action<double, AControl> transformer)
+         public PredicateTransformation(Predicate<AControl> expirationPredicate, 
+                                        Action<double, AControl> transformer)
 
 
-       button.AddTransformation(new PredicateTransformation(control=> control.Region.Position.X==0.0f,
-                                                           (deltaTime,control)=> control.RegionPosition.X--);
+         button.AddTransformation(new PredicateTransformation(control=> control.Region.Position.X==0.0f,
+                                                             (deltaTime,control)=> control.RegionPosition.X--);
 
 * The TimedTransformation is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
 
@@ -105,20 +105,7 @@ The AlignmentContext has the text to control alignment properties. Alignment is 
 The Alignments can be instantiated buy a static property in the HorizontalAlignment / VerticalAlignment class.
 Defaults are the Manual alignments.
 IAlignmentTransition describes how a transition is performed when an alignment occurs. It can be either FixedTransition() which the text takes the alignment position directly, or SmoothTransition() which makes the text "move" towards the aligned position.
-
-## Layout
-
-
-The controls can be assigned into layout groups
-
-      var listGroup = GemGui.Groups.ListGroup
-      listGroup.Assign(buttonOk,buttonCancel)
-
-**Available Groups**
-
-      ListLayout(Orientation orientation)
-      LinearLayout
-      GridLayout
+The alignment takes into account the IText's padding.
 
 ##Events
 
@@ -141,11 +128,9 @@ Events respond to touch / mouse and keyboard. It is decided by the AggregationCo
         [DefaultValue(true)]
         public bool IsFocusEnabled { get; set; }
         
-##Styles
+##RenderParameters
 
 A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
-
-**Render Parameters**
 
         public Vector2 Origin { get; set; }
         public Color Color { get; set; }
@@ -158,3 +143,19 @@ A style has render style parameters an instance of IControlDrawable and ITextDra
         public float Rotation { get; set; }
         [DefaultValue(SpriteEffects.None)]
         public SpriteEffects SpriteEffect { get; set; }
+
+
+##Sprites
+
+A Control may hold multiple sprites. Each sprite instance defines two properties and a private readonly sprite container.
+
+         Texture2D Texture { get;} }
+         Rectangle? SourceRectangle { get; }
+
+You can add a new sprite to the container by using
+
+        bool Add(string spriteId, Texture2D texture, Rectangle? sourceRectangle = null)
+
+and switch to the new sprite with
+
+        bool SwitchSprite(string spriteId = "default")
