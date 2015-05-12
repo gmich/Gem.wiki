@@ -202,3 +202,21 @@ You can add a new sprite to the container by using
 and switch to the new sprite with
 
         bool SwitchSprite(string spriteId = "default")
+
+###Fluent Builder
+
+You can create controls using the Gem.Gui.Fluent API.
+
+Example
+            var myButton=
+               gui.Button(x: 20, y: 20, 
+                         sizeX:100, sizeY: 100, 
+                         style: Style.Transparent)
+               .Color(Color.White)
+               .Text("MyButton", gui.Fonts["segoe-10"])
+               .TextColor(Color.Black)
+               .TextHorizontalAlignment(HorizontalAlignment.Center)
+               .TextVerticalAlignment(VerticalAlignment.Bottom)
+               .OnClick((sender, args) =>
+                         Console.WriteLine("i clicked my button"));
+ 
