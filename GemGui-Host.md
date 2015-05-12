@@ -82,6 +82,7 @@ which takes a transition time and the TransitionRenderAction delegate
 You can define your own transition logic by passing an ITransition instance to the IGuiHost
 
        gui["MainScreen"].Transition = 
-          new TimedTransition(TimeSpan.FromSeconds(0.5),
-                             (state, progress, target, batch) =>
-                             batch.Draw(target, Vector2.Zero, Color.White * progress));
+          new TimedTransition(
+               TimeSpan.FromSeconds(0.5),
+               (state, progress, target, batch) =>
+               batch.Draw(target, Vector2.Zero, Color.White * progress));
