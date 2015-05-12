@@ -2,7 +2,14 @@ Gem Gui is a customizable Gui engine for rendering controls in MonoGame.
 
 ## Controls
 
-You can create controls via the GemGui(Game game) instance
+You can create controls via the GemGui instance
+                      
+         GemGui(Game game,
+                AggregationTarget aggregationTarget = AggregationTarget.All,
+                ControlTarget controlTarget = ControlTarget.Irrelevant,
+                IConfigurationResolver resolver = null)
+
+Example
 
        var gui = new GemGui(this);
        var button = gui.Button(int x,
@@ -116,13 +123,24 @@ The alignment takes into account the IText's padding.
 
 ##Events
 
-Events respond to touch / mouse and keyboard. It is decided by the AggregationContext according to the hardware settings.
+Events can respond to touch / mouse / keyboard / gamepad. It is decided by the AggregationTarget passed to the GemGui's constructor. If the hardware doesn't support it then nothing happens.
 
         event GotFocus;
         event LostFocus;
         event Clicked;
         event GotMouseCapture;
         event LostMouseCapture;
+
+    [Flags]
+    enum AggregationTarget
+    {
+        None = 0,
+        Mouse = 1,
+        Keyboard = 2,
+        GamePad = 4,
+        Touch = 8,
+        All = Mouse | Keyboard | GamePad | Touch
+    }
 
 ##Options
 
