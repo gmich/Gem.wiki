@@ -5,7 +5,11 @@ Gem Gui is a customizable Gui engine for rendering controls in MonoGame.
 You can create controls via the GemGui(Game game) instance
 
        var gui = new GemGui(this);
-       var button = gui.Button(int x, int y, int sizeX, int sizeY, Style style);
+       var button = gui.Button(int x,
+                               int y, 
+                               int sizeX,
+                               int sizeY, 
+                               Style style);
 
 Each control implements the abstract class AControl which has the following properties and methods
 
@@ -25,7 +29,7 @@ Each control implements the abstract class AControl which has the following prop
       IDisposable AddTransformation(ITransformation transformation)
 
 
-### Customize the control's style
+### Styles
 
      The control's style is controlled by the IRenderStyle instance.
 
@@ -38,6 +42,8 @@ Each control implements the abstract class AControl which has the following prop
 
         void Render(SpriteBatch batch);
      }
+
+When instantiating a new control, u can use the Styles.Style enum to specify the style.
 
 You can define your own style by implementing the IRenderStyle interface, or by using the already defined ones: TransparentControlStyle() and NoStyle().
 
@@ -72,8 +78,9 @@ There are two predefined transformations.
                                         Action<double, AControl> transformer)
 
 
-         button.AddTransformation(new PredicateTransformation(control=> control.Region.Position.X==0.0f,
-                                                             (deltaTime,control)=> control.RegionPosition.X--);
+         button.AddTransformation(new PredicateTransformation(
+                                  control=> control.Region.Position.X==0.0f,
+                                  (deltaTime,control)=> control.RegionPosition.X--);
 
 * The TimedTransformation is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
 
@@ -121,10 +128,13 @@ Events respond to touch / mouse and keyboard. It is decided by the AggregationCo
 
         [DefaultValue(true)]
         bool IsVisible { get; set; }
+
         [DefaultValue(true)]
         bool IsEnabled { get; set; }
+
         [DefaultValue(true)]
         bool IsHoverEnabled { get; set; }
+
         [DefaultValue(true)]
         public bool IsFocusEnabled { get; set; }
         
@@ -132,15 +142,24 @@ Events respond to touch / mouse and keyboard. It is decided by the AggregationCo
 
 A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
 
+        [DefaultValue(Vector2.Zero)]
         public Vector2 Origin { get; set; }
+
+        [DefaultValue(Color.White)]
         public Color Color { get; set; }
-        public Vector2 Scale { get; set; }        
+
+        [DefaultValue(Vector2.One)]
+        public Vector2 Scale { get; set; } 
+       
         [DefaultValue(1.0f)]
-        public float Transparency { get; set; }        
+        public float Transparency { get; set; }  
+      
         [DefaultValue(1.0f)]
         public float Layer { get; set; }
+
         [DefaultValue(0.0f)]
         public float Rotation { get; set; }
+
         [DefaultValue(SpriteEffects.None)]
         public SpriteEffects SpriteEffect { get; set; }
 
@@ -154,7 +173,9 @@ A Control may hold multiple sprites. Each sprite instance defines two properties
 
 You can add a new sprite to the container by using
 
-        bool Add(string spriteId, Texture2D texture, Rectangle? sourceRectangle = null)
+        bool Add(string spriteId,
+                 Texture2D texture,
+                 Rectangle? sourceRectangle = null)
 
 and switch to the new sprite with
 
