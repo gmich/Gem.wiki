@@ -2,7 +2,7 @@ Gem Gui is a customizable Gui engine for rendering controls in MonoGame.
 
 ## Controls
 
-You can create controls via the GemGui instance.
+Controls are created via a GemGui instance.
                       
          GemGui(Game game,
                 AggregationTarget aggregationTarget = AggregationTarget.All,
