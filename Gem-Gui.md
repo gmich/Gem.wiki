@@ -1,6 +1,8 @@
-# Gem Gui
+#Gem Gui 
 
- A library to render GUI controls in Monogame applications.
+![Gem Gui](https://raw.githubusercontent.com/gmich/Gem/master/Gem.Engine/Content/Misc/gem-gui-logo.png) 
+
+A library to render GUI controls in Monogame applications.
 
 ##Controls
  All controls inherit from [AControl](https://github.com/gmich/Gem/wiki/GemGui-Controls).
