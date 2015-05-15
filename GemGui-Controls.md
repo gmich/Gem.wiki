@@ -1,6 +1,6 @@
 ## Controls
 
-Controls are created via a GemGui instance.
+Controls are created via a `GemGui` instance.
                       
          GemGui(Game game,
                 AggregationTarget aggregationTarget = AggregationTarget.All,
@@ -16,7 +16,7 @@ Example:
                                int sizeY, 
                                Style style);
 
-Each control implements the abstract class AControl which has the following properties and methods.
+Each control implements the abstract class `AControl` which has the following properties and methods.
 
       Rendering.Sprite Sprite { get; set; }
       IText Text { get; set; }
@@ -36,7 +36,7 @@ Each control implements the abstract class AControl which has the following prop
 
 ### Styles
 
-     The control's style is controlled by a class that implements the abstract ARenderStyle.
+     The control's style is controlled by a class that implements the abstract `ARenderStyle`.
 
      To define your own style, you need to override the following properties
 
@@ -57,11 +57,11 @@ Each control implements the abstract class AControl which has the following prop
             get { return control => new NoTransformation(); }
         }
 
-When instantiating a new control, u can use the Styles.Style enum to specify the style.
+When instantiating a new control, u can use the `Styles.Style` enum to specify the style.
 
 **TransparentControlStyle()** 
 
-The TransparentControlStyle changes the control's alpha channel when an event is fired.
+The `TransparentControlStyle` changes the control's alpha channel when an event is fired.
 By changing the TransparentControlStyle's properties you can make your own effect.
 
         [DefaultValue(1.0f)]
@@ -78,7 +78,7 @@ By changing the TransparentControlStyle's properties you can make your own effec
 
 ###Transform a control
 
-You can easily transform a control (region render parameters) by adding an intance of ITransformation.
+You can easily transform a control (region render parameters) by adding an intance of `ITransformation`.
 
      IDisposable AddTransformation(ITransformation transformation)
 
@@ -86,7 +86,7 @@ The disposable holds the reference to the list and the current transformation. D
 
 There are two predefined transformations. 
 
-* The PredicateTransformation is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
+* The `PredicateTransformation` is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
 
          public PredicateTransformation(Predicate<AControl> expirationPredicate, 
                                         Action<double, AControl> transformer)
@@ -96,7 +96,7 @@ There are two predefined transformations.
                                   control=> control.Region.Position.X==0.0f,
                                   (deltaTime,control)=> control.RegionPosition.X--);
 
-* The TimedTransformation is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
+* The `TimedTransformation` is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
 
         public TimedTransformation(double duration, 
                                    Action<double, AControl> transformer)
@@ -104,8 +104,8 @@ There are two predefined transformations.
 
 ### Text
 
-Each control has an optional IText instance which represents the controls' readable label. 
-The IText has the following members 
+Each control has an optional `IText` instance which represents the controls' readable label. 
+The `IText` has the following members 
 
         event EventHandler<TextEventArgs> OnTextChanged;
         Region Region { get;  }
@@ -119,18 +119,18 @@ The IText has the following members
 
 ### Alignment
 
-The AlignmentContext has the text to control alignment properties. Alignment is performed when a control changes size or manualy.
+The `AlignmentContext` has the text to control alignment properties. Alignment is performed when a control changes size or manualy.
 
         IHorizontalAlignable HorizontalAlignment { get; set; }
         IVerticalAlignable VerticalAlignment { get; set; }
         IAlignmentTransition Transition { get; set; }
 
-The Alignments can be instantiated buy a static property in the HorizontalAlignment / VerticalAlignment class.
-Defaults are the Manual alignments.
+The Alignments can be instantiated buy a static property in the `HorizontalAlignment` / `VerticalAlignment` class.
+Defaults are the `Manual` alignments.
 
-IAlignmentTransition describes how a transition is performed when an alignment occurs. It can be either FixedTransition() which the text takes the alignment position directly, or SmoothTransition() which makes the text "move" towards the aligned position.
+`IAlignmentTransition` describes how a transition is performed when an alignment occurs. It can be either `FixedTransition()` which the text takes the alignment position directly, or `SmoothTransition()` which makes the text "move" towards the aligned position.
 
-Additionally you can implement IVerticalAlignable / IHorizontalAlignable for your own alignment logic.
+Additionally you can implement `IVerticalAlignable` or `IHorizontalAlignable` for your own alignment logic.
 
 Defined Alignments
 
@@ -148,7 +148,7 @@ Defined Alignments
 
 ###Events
 
-Events can respond to touch / mouse / keyboard / gamepad. It is decided by the AggregationTarget passed to the GemGui's constructor. If the hardware doesn't support it then nothing happens.
+Events can respond to touch / mouse / keyboard / gamepad. It is decided by the `AggregationTarget` passed to the GemGui's constructor. If the hardware doesn't support it then nothing happens.
 
         event GotFocus;
         event LostFocus;
@@ -186,7 +186,7 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the A
         
 ###RenderParameters
 
-A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
+A style has render style parameters an instance of `IControlDrawable` and `ITextDrawable`  which renders using spriteBatch and render instructions upon multiple events
 
         event EventHandler<EventArgs> OnScaleChange;
 
@@ -214,7 +214,7 @@ A style has render style parameters an instance of IControlDrawable and ITextDra
 
 ###Sprites
 
-A Control may hold multiple sprites. Each sprite instance defines two properties and a private readonly sprite container.
+A Control may hold multiple sprites. Each sprite instance defines two properties and a readonly sprite container.
 
          Texture2D Texture { get;} }
          Rectangle? SourceRectangle { get; }
