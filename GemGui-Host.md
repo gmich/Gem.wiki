@@ -1,8 +1,8 @@
 ##GuiHost
 
-Gui controls can be grouped into an IGuiHost instance, subscribed to the GemGui's screen management and then render them.
+Gui controls can be grouped into an `IGuiHost` instance, subscribed to the GemGui's screen management and then render them.
 
-The IGuiHost defines the following members
+The `IGuiHost` defines the following members
 
         IEnumerable<AControl> Entries();
 
@@ -10,7 +10,7 @@ The IGuiHost defines the following members
 
         ScreenState ScreenState { get; }
 
-        ITransition Transition { get; }
+        ITransition Transition { get; set; }
 
         void EnterScreen();
 
@@ -48,7 +48,7 @@ Or access an IGuiHost instance with the gui's string  index
 
 ###Define the transition
 
-When a GuiHost is entering or leaving the screen the ITransition manages the effect
+When a `GuiHost` is entering or leaving the screen the `ITransition` manages the effect
 
     interface ITransition
     {
@@ -64,32 +64,37 @@ When a GuiHost is entering or leaving the screen the ITransition manages the eff
         void Draw(RenderTarget2D renderTarget, ScreenState state, SpriteBatch batch);
     }
 
-The host aggregates the controls when the ScreenState is Active and removes it when the ScreenState is Exit.
-The renderTarget represents the current host's screen. You can draw it according to your logic and the TransitionDirection.
+The host aggregates the controls when the `ScreenState` is `Active` and removes it when the `ScreenState` is `Exit`.
+The renderTarget represents the current host's screen. You can draw it according to your logic and the `TransitionDirection`.
 
-The default ITransition implementation is 
+The default `ITransition` implementation is 
 
        TimedTransition(TimeSpan transitionTime, 
                        TransitionRenderAction transitionRenderAction)
 
-which takes a transition time and the TransitionRenderAction delegate
+which takes a transition time and the `delegate TransitionRenderAction`
 
        delegate void TransitionRenderAction(ScreenState state,
                                             float progress,
                                             RenderTarget2D renderTarget,
                                             SpriteBatch batch);
 
-You can define your own transition logic by passing an ITransition instance to the IGuiHost
+You can define your own transition logic by passing an `ITransition` instance to the `IGuiHost`
+
+This effect makes the `IGuiHost` leave / enter the screen by accelerating and fading out
 
        gui["MainScreen"].Transition = 
           new TimedTransition(
                TimeSpan.FromSeconds(0.5),
                (state, progress, target, batch) =>
-               batch.Draw(target, Vector2.Zero, Color.White * progress));
+               batch.Draw(target, 
+               (float)Math.Pow(progress - 1.0f, 2) * new Vector2(0, 300), 
+               Color.White * progress));
 
+For more advanced transitions or transformations, you can use the `Gem.Gui.Animations` namespace.
 
 ###Render something in the background
 
-If you want to render something in the gui's background you can use the EventHandler<SpriteBatch> DrawWith event
+If you want to render something in the gui's background you can use the `EventHandler<SpriteBatch> DrawWith` event
 
          gui.DrawWith += (sender, batch) => RenderBackground(batch);
