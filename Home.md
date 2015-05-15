@@ -12,9 +12,11 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 * [[Start a server|Server]] 
 * [[The command host|Server.CommandHost]] 
 * [[Client-Server communication|NetworkPackages]] 
+* [[Example|https://gist.github.com/gmich/cc0d256b0db04a8d24f5]] 
 
-**Gem Gui**
+**[[Gem Gui|Gem-Gui]]**
 * [[Controls|GemGui-Controls]] 
 * [[Gui Host|GemGui-Host]] 
 * [[Fluent Builder|Gui-Fluent-API]]
+* [[Control Factory|Control-Factory]]
 * [[Example|https://gist.github.com/gmich/aee2e5cd3e7866df1446#file-gistfile1-cs]] 
