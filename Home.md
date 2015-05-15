@@ -16,4 +16,5 @@ Welcome to the Gem wiki, the source of Gem's documentation.
 **Gem Gui**
 * [[Controls|GemGui-Controls]] 
 * [[Gui Host|GemGui-Host]] 
+* [[Fluent Builder|Gui-Fluent-API]]
 * [[Example|https://gist.github.com/gmich/aee2e5cd3e7866df1446#file-gistfile1-cs]] 
