@@ -36,21 +36,30 @@ Each control implements the abstract class AControl which has the following prop
 
 ### Styles
 
-     The control's style is controlled by the IRenderStyle instance.
+     The control's style is controlled by a class that implements the abstract ARenderStyle.
 
-     public interface IRenderStyle
-     {
-        void Focus(AControl styeControl);
-        void Default(AControl styeControl);
-        void Hover(AControl styeControl);
-        void Clicked(AControl styeControl);
+     To define your own style, you need to override the following properties
 
-        void Render(SpriteBatch batch);
-     }
+        virtual Func<AControl, ITransformation> FocusStyle
+        {
+            get { return control => new NoTransformation(); }
+        }
+        virtual Func<AControl, ITransformation> DefaultStyle
+        {
+            get { return control => new NoTransformation(); }
+        }
+        virtual Func<AControl, ITransformation> HoverStyle
+        {
+            get { return control => new NoTransformation(); }
+        }
+        virtual Func<AControl, ITransformation> ClickedStyle
+        {
+            get { return control => new NoTransformation(); }
+        }
 
 When instantiating a new control, u can use the Styles.Style enum to specify the style.
 
-You can define your own style by implementing the IRenderStyle interface, or by using the already defined ones: TransparentControlStyle() and NoStyle().
+**TransparentControlStyle()** 
 
 The TransparentControlStyle changes the control's alpha channel when an event is fired.
 By changing the TransparentControlStyle's properties you can make your own effect.
@@ -99,14 +108,16 @@ Each control has an optional IText instance which represents the controls' reada
 The IText has the following members 
 
         event EventHandler<TextEventArgs> OnTextChanged;
-        Region Region { get; set;  }
-        Padding Padding { get; set; }
-        SpriteFont Font { get;  }
+        Region Region { get;  }
+        Padding Padding { get; }
+        SpriteFont Font { get; }
         string Value { get; set; }        
-        IRenderStyle RenderStyle { get; set; }        
-        RenderParameters RenderParameters { get; set; }
-        Alignment.AlignmentContext Alignment { get; set; }
+        IRenderStyle RenderStyle { get;  }        
+        RenderParameters RenderParameters { get; }
+        Alignment.AlignmentContext Alignment { get; }
 
+
+### Alignment
 
 The AlignmentContext has the text to control alignment properties. Alignment is performed when a control changes size or manualy.
 
@@ -121,7 +132,19 @@ IAlignmentTransition describes how a transition is performed when an alignment o
 
 Additionally you can implement IVerticalAlignable / IHorizontalAlignable for your own alignment logic.
 
-The alignment takes into account the IText's padding.
+Defined Alignments
+
+		HorizontalAlignment.Left
+		HorizontalAlignment.Right
+		HorizontalAlignment.Center
+		HorizontalAlignment.Manual
+		HorizontalAlignment.RelativeTo(Func<float> relativeX)
+
+		VerticalAlignment.Left
+		VerticalAlignment.Right
+		VerticalAlignment.Center
+		VerticalAlignment.Manual
+		VerticalAlignment.RelativeTo(Func<float> relativeY)
 
 ###Events
 
@@ -157,31 +180,36 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the A
 
         [DefaultValue(true)]
         public bool IsFocusEnabled { get; set; }
+
+        [DefaultValue(true)]
+        public bool AllowTransformations { get; set; }
         
 ###RenderParameters
 
 A style has render style parameters an instance of IControlDrawable and ITextDrawable  which renders using spriteBatch and render instructions upon multiple events
 
+        event EventHandler<EventArgs> OnScaleChange;
+
         [DefaultValue(Vector2.Zero)]
-        public Vector2 Origin { get; set; }
+        Vector2 Origin { get; set; }
 
         [DefaultValue(Color.White)]
-        public Color Color { get; set; }
+        Color Color { get; set; }
 
         [DefaultValue(Vector2.One)]
-        public Vector2 Scale { get; set; } 
+        Vector2 Scale { get; set; } 
        
         [DefaultValue(1.0f)]
-        public float Transparency { get; set; }  
+        float Transparency { get; set; }  
       
         [DefaultValue(1.0f)]
-        public float Layer { get; set; }
+        float Layer { get; set; }
 
         [DefaultValue(0.0f)]
-        public float Rotation { get; set; }
+        float Rotation { get; set; }
 
         [DefaultValue(SpriteEffects.None)]
-        public SpriteEffects SpriteEffect { get; set; }
+        SpriteEffects SpriteEffect { get; set; }
 
 
 ###Sprites
@@ -201,21 +229,3 @@ and switch to the new sprite with
 
         bool SwitchSprite(string spriteId = "default")
 
-###Fluent Builder
-
-You can create controls using the Gem.Gui.Fluent API.
-
-Example:
-
-            var myButton=
-               gui.Button(x: 20, y: 20, 
-                          sizeX:100, sizeY: 100, 
-                          style: Style.Transparent)
-               .Color(Color.White)
-               .Text("MyButton", gui.Fonts["segoe-10"])
-               .TextColor(Color.Black)
-               .TextHorizontalAlignment(HorizontalAlignment.Center)
-               .TextVerticalAlignment(VerticalAlignment.Bottom)
-               .OnClick((sender, args) =>
-                         Console.WriteLine("i clicked my button"));
- 
