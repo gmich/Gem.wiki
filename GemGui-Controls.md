@@ -36,9 +36,9 @@ Each control implements the abstract class `AControl` which has the following pr
 
 ### Styles
 
-     The control's style is controlled by a class that implements the abstract `ARenderStyle`.
+The control's style is controlled by a class that implements the abstract `ARenderStyle`.
 
-     To define your own style, you need to override the following properties
+To define your own style, you need to override the following properties
 
         virtual Func<AControl, ITransformation> FocusStyle
         {
