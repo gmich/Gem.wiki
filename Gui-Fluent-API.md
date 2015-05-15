@@ -1,4 +1,4 @@
-### Gem.Gui.Fluent
+### Fluent Builder
 
 Gem.Gui.Fluent API provides extension methods for chaining the control's initialization.
 
