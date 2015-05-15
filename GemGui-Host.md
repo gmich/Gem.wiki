@@ -1,6 +1,6 @@
 ##GuiHost
 
-Gui controls can be grouped into an `IGuiHost` instance, subscribed to the GemGui's screen management and then render them.
+Gui controls can be grouped into an `IGuiHost` instance, subscribed to the `GemGui`'s screen management and then render them.
 
 The `IGuiHost` defines the following members
 
@@ -23,7 +23,7 @@ The `IGuiHost` defines the following members
         void Draw(SpriteBatch batch);
 
 
-You can add a new gui host with your controls
+You can add a new `IGuiHost` with your controls
 
         void AddGuiHost(string guiHostId, params AControl[] controls)
 
@@ -37,11 +37,11 @@ And then render / hide / disable swap them
        gui.Swap("MyMainScreen","OptionsScreen")
        gui.Disable()
 
-You can check is a host is active with
+You can check if a host is active with
 
        bool IsShowing(string guiHostId);
 
-Or access an IGuiHost instance with the gui's string  index
+Or access an `IGuiHost` instance with the gui's string  index
 
        gui["MainScreen"].ScreenState;
 
