@@ -266,6 +266,6 @@ Keyboard aggregator uses the `ScriptAggregator` in combination with the `Keyboar
         [DefaultValue(Keys.Enter)]
         public Keys Trigger { get; set; }
 
-You can alter the Keys to add your own control enumeration logic.
+You can change the `Keys` to add your own control enumeration logic.
 
-If you want to change how the controls are aggregated, you can resolve your own `IAggregator` via the `IConfigurationResolver` at the `GemGui`'s constructor
+If you want to change how the controls are aggregated, you can resolve your own `IAggregator` via an implementation of `IConfigurationResolver` at the `GemGui`'s constructor
