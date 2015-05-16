@@ -229,3 +229,43 @@ and switch to the new sprite with
 
         bool SwitchSprite(string spriteId = "default")
 
+
+###Control Aggregation
+
+Controls are aggregated using `IAggregator` instances
+
+    interface IAggregator
+    {
+        bool IsEnabled { get; set; }
+
+        void Aggregate(GuiEntry entry, AggregationContext context);
+    }
+
+The `MouseControlAggregator` aggregates gui entries using mouse coordinates from `InputManager.Mouse` which is an instance of `MouseInputHelper`
+
+The `ScriptAggregator`
+
+       class ScriptAggregator<TInputHelper> : IAggregator  
+             where TInputHelper : Input.IInputHelper
+
+uses delegates to handle the events
+
+        public ScriptAggregator(TInputHelper inputHelper,
+                                Func<TInputHelper,bool> next, 
+                                Func<TInputHelper,bool> previous, 
+                                Func<TInputHelper,bool> trigger)
+
+Keyboard aggregator uses the `ScriptAggregator` in combination with the `KeyboardMenuScript` which is located in `InputManager.KeyboarMenuScript`
+
+        [DefaultValue(Keys.Down)]
+        public Keys Next { get; set; }
+
+        [DefaultValue(Keys.Up)]
+        public Keys Previous { get; set; }
+
+        [DefaultValue(Keys.Enter)]
+        public Keys Trigger { get; set; }
+
+You can alter the Keys to add your own control enumeration logic.
+
+If you want to change how the controls are aggregated, you can resolve your own `IAggregator` via the `IConfigurationResolver` at the `GemGui`'s constructor
