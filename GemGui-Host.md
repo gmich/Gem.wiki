@@ -4,6 +4,9 @@ Gui controls can be grouped into an `IGuiHost` instance, subscribed to the `GemG
 
 The `IGuiHost` defines the following members
 
+        event EventHandler<EventArgs> OnEnter;
+        event EventHandler<EventArgs> OnExit;
+
         IEnumerable<AControl> Entries();
 
         AControl this[int id] { get; }
