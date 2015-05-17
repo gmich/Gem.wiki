@@ -8,19 +8,19 @@ A library to render GUI controls in Monogame applications.
 
 To configure a GUI, you must first declare an instance of `GemGui`      
 
-               GemGui(Game game,
-                      int targetResolutionWidth,
-                      int targetResolutionHeight,
-                      AggregationTarget aggregationTarget = AggregationTarget.All,
-                      ControlTarget controlTarget = ControlTarget.Windows,
-                      IConfigurationResolver configuration = null)
+             GemGui(Game game,
+                    int targetResolutionWidth,
+                    int targetResolutionHeight,
+                    AggregationTarget aggregationTarget = AggregationTarget.All,
+                    ControlTarget controlTarget = ControlTarget.Windows,
+                    IConfigurationResolver configuration = null)
 
 
 You can use that instance of `GemGui` to initialize controls, configure `GuiHosts`, manage screens, and even customize how your GUI will scale when resolution changes.
 
 The default scale calculator is
 
-            gui.Settings.ScaleCalculator = resolution => resolution / MyDefaultResolution;
+         gui.Settings.ScaleCalculator = resolution => resolution / MyDefaultResolution;
 
 where default resolution is the target resolution specified upon `GemGui`'s initialization.
 
