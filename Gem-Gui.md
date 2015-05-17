@@ -4,7 +4,7 @@
 
 A library to render GUI controls in Monogame applications.
 
-##GemGui Class
+##The GemGui Class
 
 To configure a GUI, you must first declare an instance of `GemGui`      
 
