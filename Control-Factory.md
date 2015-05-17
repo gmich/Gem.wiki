@@ -19,7 +19,7 @@ When none is specified `Pattern.SolidColor` is used.
 You can specify a pattern upon declaring a control using the static properties  in `Pattern`  or by declaring your own pattern 
 
            new Pattern( (sizeX,sizeY,color) => 
-               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray();
+               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray());
 
 ### TextField 
 
