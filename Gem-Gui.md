@@ -12,7 +12,7 @@ To configure a GUI, you must first declare an instance of `GemGui`
                     int targetResolutionWidth,
                     int targetResolutionHeight,
                     AggregationTarget aggregationTarget = AggregationTarget.All,
-                    ControlTarget controlTarget = ControlTarget.Windows,
+                    TargetPlatform controlTarget = TargetPlatform.Windows,
                     IConfigurationResolver configuration = null)
 
 
