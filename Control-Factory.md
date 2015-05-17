@@ -13,6 +13,13 @@ The button is a plain old button.
                              Style style,
                              IPattern pattern = null)
 
+`IPattern` describes how the color is set in the control's `Texture2D` sprite.
+
+You can specify a pattern upon declaring a control using the static properties  `Pattern.SolidColor` (which is the default when none is specified), `Pattern.Border` or you can declare your own pattern 
+
+           new Pattern( (sizeX,sizeY,color) => 
+               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray();
+
 ### TextField 
 
 When the TextField is focused, it listens to the keyboard signals and converts them to characters.
