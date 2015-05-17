@@ -25,7 +25,7 @@ When the TextField is focused, it listens to the keyboard signals and converts t
                          IHorizontalAlignable horizontalAlignment = null,
                          IVerticalAlignable verticalAlignment = null,
                          IAlignmentTransition alignmentTransition = null,
-                         IPattern pattern = null
+                         IPattern pattern = null,
                          TextAppenderHelper appender = null)
 
 You can provide your own `TextAppenderHelper` to customise the TextField's behavior 
@@ -70,6 +70,6 @@ The ListView is used to group and align controls
                                  IHorizontalAlignable horizontalAlignment,
                                  IVerticalAlignable verticalAlignment,
                                  IAlignmentTransition alignmentTransition,
-                                 IPattern pattern = null
+                                 IPattern pattern = null,
                                  params AControl[] controls)
 
