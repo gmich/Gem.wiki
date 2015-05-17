@@ -1,22 +1,6 @@
 ## Controls
 
-Controls are created via a `GemGui` instance.
-                      
-         GemGui(Game game,
-                AggregationTarget aggregationTarget = AggregationTarget.All,
-                ControlTarget controlTarget = ControlTarget.Irrelevant,
-                IConfigurationResolver resolver = null)
-
-Example:
-
-       var gui = new GemGui(this);
-       var button = gui.Button(int x,
-                               int y, 
-                               int sizeX,
-                               int sizeY, 
-                               Style style);
-
-Each control implements the abstract class `AControl` which has the following properties and methods.
+All controls inherit from the abstract class `AControl` which has the following properties and methods.
 
       Rendering.Sprite Sprite { get; set; }
       IText Text { get; set; }
