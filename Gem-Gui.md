@@ -20,7 +20,8 @@ You can use that instance of `GemGui` to initialize controls, configure `GuiHost
 
 The default scale calculator is
 
-         gui.Settings.ScaleCalculator = resolution => resolution / MyDefaultResolution;
+         gui.Settings.ScaleCalculator = resolution => 
+                                        resolution / MyDefaultResolution;
 
 where default resolution is the target resolution specified upon `GemGui`'s initialization.
 
