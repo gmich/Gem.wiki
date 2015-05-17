@@ -72,8 +72,8 @@ There are two predefined transformations.
 
 * The `PredicateTransformation` is instantiated with a predicate that causes the transformation to expire and an action that performs the actual transformation.
 
-         public PredicateTransformation(Predicate<AControl> expirationPredicate, 
-                                        Action<double, AControl> transformer)
+         public PredicateTransformation(Predicate<ITransformable> expirationPredicate, 
+                                        Action<double, ITransformable> transformer)
 
 
          button.AddTransformation(new PredicateTransformation(
@@ -83,7 +83,7 @@ There are two predefined transformations.
 * The `TimedTransformation` is instantiated with a value that indicates how long the transformation occurs in seconds before it expires and an action that performs the actual transformation.
 
         public TimedTransformation(double duration, 
-                                   Action<double, AControl> transformer)
+                                   Action<double, ITransformable> transformer)
 
 
 ### Text
