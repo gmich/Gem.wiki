@@ -60,6 +60,16 @@ By changing the TransparentControlStyle's properties you can make your own effec
         [DefaultValue(4.0f)]
         public float AlphaLerpStep { get; set; }
 
+###Patterns
+
+A `Pattern` describes how the color is set in the control's `Texture2D` sprite.
+
+You can specify a pattern upon declaring a control using the static properties  `Pattern.SolidColor` `Pattern.Border` or you can declare your own pattern 
+
+           new Pattern( (sizeX,sizeY,color) => 
+               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray();
+
+
 ###Transform a control
 
 You can easily transform a control (region render parameters) by adding an intance of `ITransformation`.
