@@ -32,5 +32,12 @@ The following extensions can be used by all controls
 
 **Slider extensions**
 
-                       .OnValueChanged((sender,value)=> 
+                       .ValueChanged((sender,value)=> 
                                        SoundManager.MusicVolume = value)
+
+                       .ValueChanging((sender,value)=> 
+                                       Console.Writeline(value))
+
+**Label extensions**
+
+                       .StretchToText(true)
