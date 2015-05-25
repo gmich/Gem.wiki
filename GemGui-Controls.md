@@ -41,8 +41,16 @@ To define your own style, you need to override the following properties
             get { return control => new NoTransformation(); }
         }
 
-When instantiating a new control, u can use the `Styles.Style` enum to specify the style.
+When instantiating a new control, u can use the `Styles.Style` class to specify the style.
 
+               Style.Transparent
+               Style.Bordered
+               Style.ColorMap(Color defaultColor,
+                              Color colorMap)
+               Style.CustomisedTransparent(float focusedAlpha,
+                                           float hoverAlpha, 
+                                           float defaultAlpha)
+        
 **TransparentControlStyle()** 
 
 The `TransparentControlStyle` changes the control's alpha channel when an event is fired.
