@@ -240,7 +240,14 @@ uses delegates to handle the events
                                 Func<TInputHelper,bool> previous, 
                                 Func<TInputHelper,bool> trigger)
 
-Keyboard aggregator uses the `ScriptAggregator` in combination with the `KeyboardMenuScript` which is located in `InputManager.KeyboarMenuScript`
+Keyboard aggregator uses the `ScriptAggregator` in combination with the `KeyboardInputKeys` for keyboard `GamePadInputButtons` for gamepad which is located in `InputManager`.
+
+
+        [DefaultValue(Keys.Right)]
+        public Keys Right { get; set; }
+
+        [DefaultValue(Keys.Left)]
+        public Keys Left { get; set; }
 
         [DefaultValue(Keys.Down)]
         public Keys Next { get; set; }
@@ -250,6 +257,7 @@ Keyboard aggregator uses the `ScriptAggregator` in combination with the `Keyboar
 
         [DefaultValue(Keys.Enter)]
         public Keys Trigger { get; set; }
+
 
 You can change the `Keys` to add your own control enumeration logic.
 
