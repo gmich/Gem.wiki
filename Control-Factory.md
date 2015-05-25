@@ -125,9 +125,13 @@ And one that uses the actual step.
 
 The `Slider` specifies the following event
 
-       event EventHandler<float> OnValueChange
+       event EventHandler<float> OnValueChanging
 
-which is fired every time the slider's value changes.
+which is fired every time the `Slider`'s value is changing, and
+
+       event EventHandler<float> OnValueChanged
+
+which is fired when the `Slider`'s value has reached final state.
 
 Also it has the following properties
 
