@@ -101,11 +101,17 @@ The `SliderInfo` specifies the range of the `Slider` and has the following const
 
 One that uses a number of step
 
-      SliderInfo(float minValue, float maxValue, int stepsUntilFull, float initialPosition)
+      SliderInfo(float minValue, 
+                 float maxValue, 
+                 int stepsUntilFull, 
+                 float initialPosition)
 
 And one that uses the actual step.
 
-      SliderInfo(float minValue, float maxValue, float step, float initialPosition)
+      SliderInfo(float minValue,
+                 float maxValue, 
+                 float step, 
+                 float initialPosition)
 
 The `Slider` specifies the following event
 
