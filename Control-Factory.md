@@ -4,6 +4,24 @@ The control factory can be accessed in a `GemGui` instance. It is instantiated b
 
 See the [fluent builder](https://github.com/gmich/Gem/wiki/Gui-Fluent-API) for more configuration possibilities.
 
+### IColorPattern
+`IColorPattern` describes how the color is set in the control's `Texture2D` sprite.
+When none is specified `Pattern.SolidColor` is used.
+
+You can specify a pattern upon declaring a control using the static properties  in `Pattern`  or by declaring your own pattern 
+
+           Pattern.SolidColor(Color color)
+           Pattern.Border(Color border, Color filling)
+           Pattern.TextViewPattern(Color border, Color filling)
+
+           new Pattern( (sizeX,sizeY) => 
+               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray());
+
+
+You can also create a `Texture2D` from an `IColorPattern`
+
+          gui.GetTexture(int width, int height, IColorPattern pattern)
+
 ### Button
 
 The button is a plain old button.
@@ -11,15 +29,7 @@ The button is a plain old button.
                Button Button(int x, int y,
                              int sizeX, int sizeY,
                              Style style,
-                             IColorPattern pattern = null)
-
-`IPattern` describes how the color is set in the control's `Texture2D` sprite.
-When none is specified `Pattern.SolidColor` is used.
-
-You can specify a pattern upon declaring a control using the static properties  in `Pattern`  or by declaring your own pattern 
-
-           new Pattern( (sizeX,sizeY,color) => 
-               Enumerable.Range(1,sizeX * sizeY).Select(x=> Color.White).ToArray());
+                             IColorPattern pattern)
 
 ### TextField 
 
