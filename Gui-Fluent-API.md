@@ -22,3 +22,10 @@ The following extensions can be used by all controls
 **TextField extensions**
 
                        .OnTextEntry((sender, text) => Console.Write(text))
+
+**CheckBox extensions**
+                       .OnCheckChanged((sender,value)=> Console.Write("new value: "+value))
+
+
+**CheckBox extensions**
+                       .OnValueChanged((sender,value)=> SoundManager.MusicVolume = value)
