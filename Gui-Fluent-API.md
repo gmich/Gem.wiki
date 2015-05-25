@@ -23,9 +23,12 @@ The following extensions can be used by all controls
 
                        .OnTextEntry((sender, text) => Console.Write(text))
 
+
 **CheckBox extensions**
+
                        .OnCheckChanged((sender,value)=> Console.Write("new value: "+value))
 
 
 **Slider extensions**
+
                        .OnValueChanged((sender,value)=> SoundManager.MusicVolume = value)
