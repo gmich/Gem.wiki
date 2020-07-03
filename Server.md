@@ -20,7 +20,7 @@
           server.Disconnect();
 
 
-###Configure Behavior
+### Configure Behavior
 
 `OnIncomingConnection` A client sends a connection approval message 
 
@@ -45,7 +45,7 @@
                   }
               });
 
-###Send Messages via Network Package
+### Send Messages via Network Package
 
 Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attribute
 
