@@ -1,5 +1,5 @@
 ## Server Setup
-###Start / Close a server
+### Start / Close a server
         
           var server = new GemServer(profile: "DefaultProfile",
                                      new ServerConfig
@@ -51,7 +51,7 @@ Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attr
 
 [[More info about network packages|NetworkPackages]] 
 
-###Register a command
+### Register a command
     
           GemServer
          .RegisterCommand(command:"echo",
@@ -61,7 +61,7 @@ Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attr
                           => host.SendToAll(args[0]));
 
 
-###Execute a Command 
+### Execute a Command 
 
        GemServer.ExecuteCommand("echo i'm executing commands");
        GemServer.ExecuteCommand(sender, "i'm remotely executing commands");
