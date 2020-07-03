@@ -1,9 +1,9 @@
-##Log Gem's events
+## Log Gem's events
 
 Gem uses a logging facade to log various events.
 You can implement your own appender to intercept and format Gem's messages. 
 
-###IAppender
+### IAppender
 The base interface is IAppender which has the following members
 
         void Info(string message);
@@ -23,7 +23,7 @@ The base interface is IAppender which has the following members
 
 Implement your own logging logic and add your `IAppender` instance to `Gem.Auditor.RegisterAppender(IAppender appender)` to intercept the logging events.
 
-###ActionAppender
+### ActionAppender
 
 The ActionAppender implements IAppender and takes an Action<string> and a format template as constructor arguments
 
@@ -44,7 +44,7 @@ You can add your own formatting rules by adding a `new FormattingRule(Regex patt
                          msg => String.Format(msg.Replace("%Date", ""),
                                               DateTime.Now)   
 
-###ConfigurableAppender
+### ConfigurableAppender
 
 Additionally you can use the ConfigurableAppender to invoke an action prior an event.
 The configurableAppender has the following options    
@@ -65,7 +65,7 @@ The configurableAppender has the following options
                   appender => Console.BackgroundColor = ConsoleColor.Red
               });
 
-###Third Party Logging Frameworks
+### Third Party Logging Frameworks
 
 **Log4Net**
 
