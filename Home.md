@@ -3,7 +3,7 @@
 ## Introduction
 Welcome to the Gem wiki, the source of Gem's documentation.
 
-##Get Started
+## Get Started
 **Gem Engine**
 * [[Work with Gem's console|Console]] 
 
