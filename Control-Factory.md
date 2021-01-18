@@ -78,7 +78,7 @@ If it is two characters, first character is for not holding the shift key, and t
        Gem.Gui.Input.KeyboarUtils.AddKeyMap(Keys.D1, "1!");
     
 
-###Slider
+### Slider
 
 A `Slider` is an easy way to select a value within a custom range.
 
@@ -138,7 +138,7 @@ Also it has the following properties
         Region SliderRegion { get; }
         float SliderValue { get; }
 
-###Label
+### Label
 
 A `Label` is not aggregated and it is primarily used to render text in an area.
 
@@ -159,7 +159,7 @@ The `Label` exposes the following property
 which when is set to true, the label's background is stretched to the text's size.
 
 
-###CheckBox
+### CheckBox
 
 A `Checkbox` has a true and false state.
 
@@ -196,7 +196,7 @@ with box being the `CheckBox` square, and the following event
        event EventHandler<bool> CheckChanged
 
 
-###ListView
+### ListView
 
 The ListView is used to group and align controls
 
