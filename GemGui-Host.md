@@ -1,4 +1,4 @@
-##GuiHost
+## GuiHost
 
 Gui controls can be grouped into an `IGuiHost` instance, subscribed to the `GemGui`'s screen management and then render them.
 
@@ -49,7 +49,7 @@ Or access an `IGuiHost` instance with the gui's string  index
        gui["MainScreen"].ScreenState;
 
 
-###Define the transition
+### Define the transition
 
 When a `GuiHost` is entering or leaving the screen the `ITransition` manages the effect
 
@@ -96,7 +96,7 @@ This effect makes the `IGuiHost` leave / enter the screen by accelerating and fa
 
 For more advanced transitions or transformations, you can use the `Gem.Gui.Animations` namespace.
 
-###Render something in the background
+### Render something in the background
 
 If you want to render something in the gui's background you can use the `EventHandler<SpriteBatch> DrawWith` event
 
