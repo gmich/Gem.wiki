@@ -69,7 +69,7 @@ By changing the TransparentControlStyle's properties you can make your own effec
         public float AlphaLerpStep { get; set; }
 
 
-###Transform a control
+### Transform a control
 
 You can easily transform a control (region render parameters) by adding an intance of `ITransformation`.
 
@@ -139,7 +139,7 @@ Defined Alignments
 		VerticalAlignment.Manual
 		VerticalAlignment.RelativeTo(Func<float> relativeY)
 
-###Events
+### Events
 
 Events can respond to touch / mouse / keyboard / gamepad. It is decided by the `AggregationTarget` passed to the GemGui's constructor. If the hardware doesn't support it then nothing happens.
 
@@ -160,7 +160,7 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the `
         All = Mouse | Keyboard | GamePad | Touch
     }
 
-###Options
+### Options
 
         [DefaultValue(true)]
         bool IsVisible { get; set; }
@@ -177,7 +177,7 @@ Events can respond to touch / mouse / keyboard / gamepad. It is decided by the `
         [DefaultValue(true)]
         public bool AllowTransformations { get; set; }
         
-###RenderParameters
+### RenderParameters
 
 A style has render style parameters an instance of `IControlDrawable` and `ITextDrawable`  which renders using spriteBatch and render instructions upon multiple events
 
@@ -205,7 +205,7 @@ A style has render style parameters an instance of `IControlDrawable` and `IText
         SpriteEffects SpriteEffect { get; set; }
 
 
-###Sprites
+### Sprites
 
 A Control may hold multiple sprites. Each sprite instance defines two properties and a readonly sprite container.
 
@@ -223,7 +223,7 @@ and switch to the new sprite with
         bool SwitchSprite(string spriteId = "default")
 
 
-###Control Aggregation
+### Control Aggregation
 
 Controls are aggregated using `IAggregator` instances
 
