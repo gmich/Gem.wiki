@@ -1,7 +1,7 @@
 
 ## Client Setup
 
-###Connect / Disconnect to a server
+### Connect / Disconnect to a server
 
          var client = new GemClient(profile: "DefaultProfile", 
                                     new ConnectionConfig
@@ -24,7 +24,7 @@
          client.Disconnect();
 
 
-###Configure behavior
+### Configure behavior
 
 
 `OnReceivedServerNotification` A server notification is received
@@ -63,7 +63,7 @@
                   append:true);
                      
 
-###Execute a console command
+### Execute a console command
 
          //The commands' output
          GemNetworkDebugger.Echo = Console.WriteLine;
@@ -71,17 +71,17 @@
          string command = "echo i'm executing commands remotely!!!";
          GemClient.SendCommand(commmand);
 
-###Notify the server
+### Notify the server
 
         GemClient.SendNotification("what's up?");
 
-###Send Messages via Network Package
+### Send Messages via Network Package
 
 Simply by decorating your POCO class with the `[NetworkPackage("profile")]` attribute
 
 [[More info about network packages|NetworkPackages]] 
 
-###Lightweight Network Outgoing Messages
+### Lightweight Network Outgoing Messages
 
          INetworkEvent sayEvent = GemClient.Profile("GemChat")
                       .CreateNetworkEvent
@@ -112,6 +112,6 @@ And by changing the method's signature to
           Console.WriteLine(String.Format("{0} - {1} : {2}", time, name, message);  
        }
 
-###Abstract Network Message Flow
+### Abstract Network Message Flow
 
 <img src="https://raw.githubusercontent.com/gmich/Gem/master/Gem.Engine/Content/Misc/aclient_messageflow.png" width="658" height="588" alt="Message Flow" title="Abstract Network Message Flow" hspace="10" align="left">  
